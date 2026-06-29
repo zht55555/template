@@ -1,5 +1,7 @@
 declare let __webpack_public_path__: string;
 
+export {};
+
 declare global {
   interface Window {
     __POWERED_BY_QIANKUN__?: boolean;
