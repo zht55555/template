@@ -1,7 +1,6 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createApp } from 'vue';
 import { registerMicroApps, start } from 'qiankun';
-import { App } from './App';
+import App from './App.vue';
 
 const entry = import.meta.env.VITE_MICRO_ENTRY ?? 'http://localhost:7200';
 
@@ -20,8 +19,4 @@ start({
   },
 });
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+createApp(App).mount('#app');
