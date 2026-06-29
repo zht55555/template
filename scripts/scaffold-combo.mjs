@@ -849,6 +849,8 @@ declare global {
 if (window.__POWERED_BY_QIANKUN__) {
   __webpack_public_path__ = window.__INJECTED_PUBLIC_PATH_BY_QIANKUN__ || '/';
 }
+
+void __webpack_public_path__;
 `,
       'apps/micro/src/index.tsx': `import './public-path';
 import React from 'react';
@@ -978,6 +980,8 @@ declare global {
 if (window.__POWERED_BY_QIANKUN__) {
   __webpack_public_path__ = window.__INJECTED_PUBLIC_PATH_BY_QIANKUN__ || '/';
 }
+
+void __webpack_public_path__;
 `,
       'apps/micro/src/App.vue': `<template>
   <section style="border: 1px dashed #6b7280; padding: 16px;">
