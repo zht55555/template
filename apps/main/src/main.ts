@@ -2,7 +2,7 @@ import { createApp } from 'vue';
 import { registerMicroApps, start } from 'qiankun';
 import App from './App.vue';
 
-const entry = process.env.MICRO_ENTRY || 'http://localhost:7200';
+const entry = 'http://localhost:7200';
 
 registerMicroApps([
   {
