@@ -20,6 +20,7 @@ renderWithQiankun({
     render(props.container ?? null);
   },
   bootstrap() {},
+  update() {},
   unmount() {
     app?.unmount();
     app = null;
