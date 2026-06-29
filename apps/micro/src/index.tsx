@@ -1,9 +1,9 @@
 import './public-path';
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
 import { App } from './App';
 
-let root: ReactDOM.Root | null = null;
+let root: Root | null = null;
 
 function render(container?: Element | null) {
   const mountPoint = container
@@ -12,11 +12,11 @@ function render(container?: Element | null) {
   if (!mountPoint) {
     return;
   }
-  root = ReactDOM.createRoot(mountPoint);
+  root = createRoot(mountPoint);
   root.render(
-    <React.StrictMode>
+    <StrictMode>
       <App />
-    </React.StrictMode>,
+    </StrictMode>,
   );
 }
 
@@ -25,6 +25,8 @@ export async function bootstrap() {}
 export async function mount(props: { container?: Element }) {
   render(props.container ?? null);
 }
+
+export async function update() {}
 
 export async function unmount() {
   root?.unmount();

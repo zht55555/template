@@ -1,9 +1,9 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { registerMicroApps, start } from 'qiankun';
 import { App } from './App';
 
-const entry = process.env.MICRO_ENTRY || 'http://localhost:7200';
+const entry = 'http://localhost:7200';
 
 registerMicroApps([
   {
@@ -16,8 +16,8 @@ registerMicroApps([
 
 start();
 
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
-  <React.StrictMode>
+createRoot(document.getElementById('root') as HTMLElement).render(
+  <StrictMode>
     <App />
-  </React.StrictMode>,
+  </StrictMode>,
 );
