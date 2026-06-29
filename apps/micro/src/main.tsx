@@ -25,6 +25,7 @@ renderWithQiankun({
     render(props.container ?? null);
   },
   bootstrap() {},
+  update() {},
   unmount() {
     root?.unmount();
     root = null;
