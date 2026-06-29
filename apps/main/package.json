@@ -11,13 +11,10 @@
   },
   "dependencies": {
     "qiankun": "^2.10.16",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "vue": "^3.5.13"
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-vue": "^5.1.4",
     "typescript": "^5.8.3",
     "vite": "^5.4.10"
   }
