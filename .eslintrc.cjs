@@ -46,5 +46,11 @@ module.exports = {
       extends: ['plugin:vue/vue3-recommended', 'plugin:@typescript-eslint/recommended', 'prettier'],
       rules: {},
     },
+    {
+      files: ['**/webpack.config.js'],
+      rules: {
+        '@typescript-eslint/no-require-imports': 'off',
+      },
+    },
   ],
 };
