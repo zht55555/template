@@ -16,7 +16,7 @@ export function App() {
 
   return (
     <main style={{ fontFamily: 'Segoe UI, sans-serif', padding: 24 }}>
-      <h1>Main App: React + Vite</h1>
+      <h1>Main App: React + Webpack</h1>
       <p>Current path: {pathname}</p>
       <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
         <button onClick={() => goto('/')}>Home</button>

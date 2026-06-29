@@ -2,11 +2,9 @@
   "name": "main-app",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "dev": "vite --port 7100",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview --port 7100",
+    "dev": "webpack serve --mode development --port 7100",
+    "build": "webpack --mode production",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -17,8 +15,13 @@
   "devDependencies": {
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.4",
+    "html-webpack-plugin": "^5.6.3",
+    "style-loader": "^4.0.0",
+    "css-loader": "^7.1.2",
+    "ts-loader": "^9.5.2",
     "typescript": "^5.8.3",
-    "vite": "^5.4.10"
+    "webpack": "^5.98.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.0"
   }
 }

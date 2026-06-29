@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { registerMicroApps, start } from 'qiankun';
 import { App } from './App';
 
-const entry = import.meta.env.VITE_MICRO_ENTRY ?? 'http://localhost:7200';
+const entry = process.env.MICRO_ENTRY || 'http://localhost:7200';
 
 registerMicroApps([
   {
@@ -14,13 +14,9 @@ registerMicroApps([
   },
 ]);
 
-start({
-  sandbox: {
-    strictStyleIsolation: false,
-  },
-});
+start();
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
