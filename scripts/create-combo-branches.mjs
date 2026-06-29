@@ -47,7 +47,7 @@ for (const main of stacks) {
     run(`git checkout -b ${branch} ${baseRef}`);
     run(`node scripts/scaffold-combo.mjs --main=${main} --child=${micro}`);
     run('git add .');
-    run(`git commit -m "feat(combo): scaffold ${main} main + ${micro} child"`);
+    run(`git commit --allow-empty -m "feat(combo): scaffold ${main} main + ${micro} child"`);
     run(`git checkout ${currentBranch}`);
   }
 }
