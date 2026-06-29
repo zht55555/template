@@ -1,6 +1,6 @@
+import './public-path';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { renderWithQiankun, qiankunWindow } from 'vite-plugin-qiankun/dist/helper';
 import { App } from './App';
 
 let root: ReactDOM.Root | null = null;
@@ -20,17 +20,17 @@ function render(container?: Element | null) {
   );
 }
 
-renderWithQiankun({
-  mount(props) {
-    render(props.container ?? null);
-  },
-  bootstrap() {},
-  unmount() {
-    root?.unmount();
-    root = null;
-  },
-});
+export async function bootstrap() {}
 
-if (!qiankunWindow.__POWERED_BY_QIANKUN__) {
+export async function mount(props: { container?: Element }) {
+  render(props.container ?? null);
+}
+
+export async function unmount() {
+  root?.unmount();
+  root = null;
+}
+
+if (!window.__POWERED_BY_QIANKUN__) {
   render();
 }
