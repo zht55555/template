@@ -6,15 +6,6 @@ function run(command) {
   execSync(command, { stdio: 'inherit' });
 }
 
-function fileExists(path) {
-  try {
-    execSync(`git cat-file -e ${path}`, { stdio: 'ignore' });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function branchExists(name) {
   try {
     execSync(`git show-ref --verify --quiet refs/heads/${name}`, { stdio: 'ignore' });
@@ -26,7 +17,9 @@ function branchExists(name) {
 
 run('git rev-parse --is-inside-work-tree');
 
-if (!fileExists('HEAD^{commit}')) {
+try {
+  run('git rev-parse --verify HEAD');
+} catch {
   console.error('Please create an initial commit on the current branch before creating combo branches.');
   process.exit(1);
 }
